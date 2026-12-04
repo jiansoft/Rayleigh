@@ -73,13 +73,21 @@ jobs:
         files: TestResults/**/coverage.cobertura.xml
         fail_ci_if_error: true
 
-    - name: Add Coverage PR Comment
-      uses: marocchino/sticky-pull-request-comment@v3
-      # Dependabot 與 fork 的 PR 其 GITHUB_TOKEN 為唯讀，無法留言，故跳過
-      if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    # 覆蓋率留言改由 coverage-comment.yml（workflow_run）發佈。
+    # pull_request 觸發的 job（含 Dependabot 與 fork）其 GITHUB_TOKEN 為唯讀，無法直接留言；
+    # 因此這裡只把報告與 PR 編號存成 artifact，由有寫入權限、且不執行 PR 程式碼的 workflow 負責留言。
+    - name: Save PR number for coverage comment
+      if: github.event_name == 'pull_request'
+      run: echo "${{ github.event.pull_request.number }}" > pr-number.txt
+
+    - name: Upload coverage comment artifact
+      if: github.event_name == 'pull_request'
+      uses: actions/upload-artifact@v4
       with:
-        recreate: true
-        path: code-coverage-results.md
+        name: coverage-comment
+        path: |
+          code-coverage-results.md
+          pr-number.txt
 
   # ==========================================================================
   # Native AOT / trimming 驗證
