@@ -1,4 +1,4 @@
-﻿#-------------------------------------------------------------------------------#
+#-------------------------------------------------------------------------------#
 #               Qodana analysis is configured by qodana.yaml file               #
 #             https://www.jetbrains.com/help/qodana/qodana-yaml.html            #
 #-------------------------------------------------------------------------------#
@@ -18,10 +18,64 @@ profile:
 #  - name: <SomeEnabledInspectionId>
 
 #Disable inspections
-#exclude:
-#  - name: <SomeDisabledInspectionId>
-#    paths:
-#      - <path/where/not/run/inspection>
+# 測試、基準測試與範例刻意寫出看似有問題的程式碼（重複列舉、丟棄回傳值、未讀取的 record 屬性、
+# 為驗證多載而保留的轉換等），這些檢查在這些目錄只會產生誤報；src 仍完整檢查。
+exclude:
+  - name: NotAccessedPositionalProperty.Local
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: NotAccessedPositionalProperty.Global
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: UnusedAutoPropertyAccessor.Global
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: PossibleMultipleEnumeration
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: AssignmentIsFullyDiscarded
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: ReturnValueOfPureMethodIsNotUsed
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: EqualExpressionComparison
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: RedundantCast
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: RedundantTypeArgumentsOfMethod
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: NotAccessedVariable
+    paths:
+      - tests
+      - benchmarks
+      - examples
+  - name: VariableCanBeNotNullable
+    paths:
+      - tests
+      - benchmarks
+      - examples
 
 #Execute shell command before Qodana execution (Applied in CI/CD pipeline)
 #bootstrap: sh ./prepare-qodana.sh
