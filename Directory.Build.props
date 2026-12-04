@@ -34,6 +34,12 @@
   <!-- Source Link (all projects) -->
   <ItemGroup>
     <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+    <!--
+      SourceLink 11 起傳遞相依 System.IO.Hashing；net8.0 會退回其 netstandard2.0 版本，
+      該組件內含 MemberNotNullWhenAttribute 的內部副本，與 BCL 同名，導致 XML 註解 cref 產生 CS0419 歧義。
+      System.IO.Hashing 只供 SourceLink 建置工具使用，不應參與本專案編譯，故排除其 compile/runtime 資產。
+    -->
+    <PackageReference Include="System.IO.Hashing" ExcludeAssets="compile;runtime" PrivateAssets="All" />
   </ItemGroup>
 
 </Project>
