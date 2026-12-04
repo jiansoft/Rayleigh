@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using jIAnSoft.Rayleigh.Examples.Helpers;
 
 namespace jIAnSoft.Rayleigh.Examples;
@@ -218,7 +219,7 @@ public static class E12CommonPitfalls
 
         var ratio = swResult.ElapsedMilliseconds == 0
             ? "超過 1000"
-            : (swException.ElapsedMilliseconds / (double)swResult.ElapsedMilliseconds).ToString("N0");
+            : (swException.ElapsedMilliseconds / (double)swResult.ElapsedMilliseconds).ToString("N0", CultureInfo.InvariantCulture);
         ConsoleHelper.Demo("倍數差距", $"約 {ratio} 倍", "而且例外還會配置記憶體、抓堆疊追蹤");
 
         Console.WriteLine();

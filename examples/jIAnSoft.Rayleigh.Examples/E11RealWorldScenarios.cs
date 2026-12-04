@@ -1,3 +1,4 @@
+using System.Globalization;
 using jIAnSoft.Rayleigh.Examples.Helpers;
 
 namespace jIAnSoft.Rayleigh.Examples;
@@ -176,7 +177,7 @@ public static class E11RealWorldScenarios
         ConsoleHelper.Explain("策略 A：嚴格模式——只要有一行壞掉，整批退回不匯入。");
         var strict = parsed.Sequence();
         ConsoleHelper.Demo("Sequence() 的結果", strict.Match(
-            ok: items => $"匯入 {items.Count} 筆",
+            ok: imported => $"匯入 {imported.Count} 筆",
             err: error => $"整批退回：{error}"));
 
         Console.WriteLine();
@@ -326,7 +327,7 @@ public static class E11RealWorldScenarios
             return $"「{line}」名稱不可為空白";
         }
 
-        if (!decimal.TryParse(parts[2], out var price))
+        if (!decimal.TryParse(parts[2], NumberStyles.Number, CultureInfo.InvariantCulture, out var price))
         {
             return $"「{line}」價格不是數字";
         }

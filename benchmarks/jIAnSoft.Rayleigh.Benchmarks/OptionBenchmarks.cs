@@ -1,5 +1,4 @@
 using BenchmarkDotNet.Attributes;
-using jIAnSoft.Rayleigh;
 
 namespace jIAnSoft.Rayleigh.Benchmarks;
 
