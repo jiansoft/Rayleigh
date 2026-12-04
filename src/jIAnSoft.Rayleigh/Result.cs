@@ -408,7 +408,8 @@ public readonly struct Result<T, TE> : IEquatable<Result<T, TE>>, IComparable<Re
     /// <exception cref="ArgumentNullException">當成功值為 null 時擲出。</exception>
     /// <remarks>
     /// 與失敗通道一致，執行期拒絕 null，確保 TryGetOk、Unwrap 與 ToOption 的非 null 契約。
-    /// 泛型 notnull 約束無法防止停用 nullable 檢查的呼叫端，或 default(Ok&lt;T&gt;) 帶入 null。
+    /// 泛型 notnull 約束只是編譯期警告，無法防止停用 nullable 檢查的呼叫端帶入 null；
+    /// 當 <typeparamref name="T"/> 為參考型別時，<c>default(Ok&lt;T&gt;)</c> 的 <c>Value</c> 也會是 null。
     /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private Result(T value)
