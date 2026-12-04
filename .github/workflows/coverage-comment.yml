@@ -1,0 +1,43 @@
+name: Coverage Comment
+
+# 在「.NET CI」完成後，於 base 分支的上下文中發佈覆蓋率留言。
+# 此 workflow 具備寫入權限，但絕不 checkout 或執行 PR 的程式碼，只處理 artifact 內的文字，
+# 因此 Dependabot 與 fork 的 PR 也能安全地取得留言。
+on:
+  workflow_run:
+    workflows: [".NET CI"]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+    - name: Download coverage artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: coverage-comment
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Read PR number
+      id: pr
+      run: |
+        number="$(tr -d '[:space:]' < pr-number.txt)"
+        # artifact 內容視為不可信輸入，僅接受純數字
+        if ! [[ "$number" =~ ^[0-9]+$ ]]; then
+          echo "Invalid PR number: $number" >&2
+          exit 1
+        fi
+        echo "number=$number" >> "$GITHUB_OUTPUT"
+
+    - name: Add Coverage PR Comment
+      uses: marocchino/sticky-pull-request-comment@v3
+      with:
+        number: ${{ steps.pr.outputs.number }}
+        recreate: true
+        path: code-coverage-results.md
