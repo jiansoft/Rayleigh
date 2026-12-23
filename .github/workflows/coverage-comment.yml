@@ -36,7 +36,7 @@ jobs:
         echo "number=$number" >> "$GITHUB_OUTPUT"
 
     - name: Add Coverage PR Comment
-      uses: marocchino/sticky-pull-request-comment@v3
+      uses: marocchino/sticky-pull-request-comment@v4
       with:
         number: ${{ steps.pr.outputs.number }}
         recreate: true
